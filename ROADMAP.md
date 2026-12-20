@@ -1,6 +1,6 @@
 # FitCheck roadmap
 
-Status: architecture approved. Phase 1 is complete. Phase 2 is the current implementation. Later phases have not started.
+Status: architecture approved. Phases 1 and 2 are complete. Phase 3 is the current implementation. Later phases have not started.
 
 Work stops at the end of each phase for verification. Deferred MVP cuts stay deferred unless Hugo restores them: TanStack Query, Motion, background removal, Stripe, Resend, and lookbook collections.
 
@@ -43,6 +43,8 @@ Out of scope: Resend, unless custom waitlist email is approved. Stripe. Product 
 ---
 
 ## Phase 3 — Authentication and database
+
+**Status: complete.**
 
 - Finish the Supabase project if Phase 2 created it only for waitlist, or create it if Phase 2 did not.
 - Add versioned migrations for remaining MVP tables: `profiles`, `style_preferences`, `wardrobe_items`, `outfits`, `outfit_items`, `outfit_feedback`, `ai_usage`.

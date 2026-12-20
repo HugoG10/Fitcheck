@@ -4,10 +4,14 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from app.api.profile import router as profile_router
 from app.api.waitlist import router as waitlist_router
+from app.core.auth import TokenVerifier
 from app.core.config import Settings
 from app.core.rate_limit import SlidingWindowRateLimiter
+from app.repositories.profiles import ProfileRepository
 from app.repositories.waitlist import WaitlistRepository
+from app.services.accounts import AccountDeletionService
 
 
 class HealthResponse(BaseModel):
@@ -19,6 +23,18 @@ def create_app() -> FastAPI:
     app = FastAPI(title="FitCheck API", debug=settings.app_env == "development")
     app.state.settings = settings
     app.state.waitlist_repository = WaitlistRepository(settings.database_url)
+    app.state.profile_repository = ProfileRepository(settings.database_url)
+    app.state.token_verifier = TokenVerifier(
+        settings.supabase_url,
+        settings.supabase_anon_key,
+        settings.supabase_jwt_secret,
+        settings.supabase_jwt_audience,
+    )
+    app.state.account_deletion = AccountDeletionService(
+        app.state.profile_repository,
+        settings.supabase_url,
+        settings.supabase_service_role_key,
+    )
     app.state.waitlist_limiter = SlidingWindowRateLimiter(
         settings.waitlist_rate_limit_per_ip_per_hour,
         3600,
@@ -26,11 +42,12 @@ def create_app() -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_methods=["GET", "POST"],
-        allow_headers=["Content-Type"],
+        allow_methods=["GET", "POST", "PATCH", "DELETE"],
+        allow_headers=["Content-Type", "Authorization"],
         allow_credentials=False,
     )
     app.include_router(waitlist_router)
+    app.include_router(profile_router)
 
     @app.get("/health")
     async def health() -> HealthResponse:

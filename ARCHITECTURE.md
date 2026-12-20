@@ -2,7 +2,7 @@
 
 Approved architecture for FitCheck. Hugo approved all eight decisions in the architecture review. This document is the repository record of that design.
 
-Phase 2 implements the marketing site, waitlist storage, SEO metadata, and optional PostHog marketing events. Later sections describe the approved design for phases that have not started.
+Phase 3 implements email authentication, onboarding, profile preferences, remaining MVP tables, RLS, and the private wardrobe bucket. Later sections describe the approved design for phases that have not started.
 
 ---
 
@@ -12,28 +12,31 @@ FitCheck helps people dress better with clothes they already own. The web app st
 
 ---
 
-## Phase 2 now
+## Phase 3 now
 
 What exists in this repository:
 
-| Piece | Phase 2 state |
+| Piece | Phase 3 state |
 | --- | --- |
-| `frontend/` | Marketing landing page, waitlist form, privacy and terms placeholders, sign-in and register notices, SEO tags. |
-| `backend/` | `GET /health` and `POST /api/v1/waitlist` with validation, duplicate prevention, honeypot, and IP rate limiting. |
-| Data | `waitlist` table with RLS. FastAPI writes with `DATABASE_URL`. |
+| `frontend/` | Marketing site, waitlist, email auth screens, onboarding, a minimal authenticated home, and settings. |
+| `backend/` | `GET /health`, `POST /api/v1/waitlist`, `GET`/`PATCH /api/v1/profile`, and `DELETE /api/v1/account`. |
+| Data | Waitlist plus Phase 3 tables with RLS. Local Auth uses the Supabase CLI stack. |
 | Contract | FastAPI OpenAPI at `/openapi.json` and `/docs` is the backend contract. Frontend clients are hand-written against that schema. |
-| Auth, wardrobe, AI, weather | Not implemented. |
+| Auth | Supabase email/password, HTTP-only session cookies, server-side checks on `/onboarding` and `/app/*`. |
+| Storage | Private `wardrobe` bucket and ownership policies. Uploads start in Phase 4. |
+| Wardrobe UI, AI, weather | Not implemented. |
 | Analytics | PostHog stays off unless `NEXT_PUBLIC_POSTHOG_KEY` is set. Autocapture is off. |
 
 Local development:
 
 1. Copy `frontend/.env.example` and `backend/.env.example`.
-2. Create Postgres, apply the waitlist migration, and set `DATABASE_URL`.
-3. Run FastAPI and confirm `GET /health` and `POST /api/v1/waitlist`.
-4. Run Next.js and submit the waitlist form.
-5. From Phase 3, point both apps at a development Supabase project for Auth and remaining tables.
+2. Start local Supabase, apply migrations, and set the ignored env files from `supabase status`.
+3. Run FastAPI and confirm `GET /health`, waitlist writes, and authenticated profile reads.
+4. Run Next.js, create an account, confirm the local Auth email, and finish onboarding.
 
 Exact commands are in `README.md`.
+
+**Production Auth email needs a configured SMTP provider before FitCheck sends verification or password-reset mail to external users.**
 
 ---
 
@@ -202,7 +205,7 @@ Rules:
 - RLS enabled on every table
 - Migrations live in `supabase/migrations/`
 
-Phase 2 waitlist storage uses Postgres through FastAPI. Local development may use a local Postgres database. Production should use the Supabase Postgres connection string. Auth screens wait for Phase 3. Do not persist waitlist emails in memory, a spreadsheet, or the frontend.
+Waitlist storage uses Postgres through FastAPI. Phase 3 Auth and profile tables use Supabase Postgres. Local development may use the Supabase CLI stack. Do not persist waitlist emails in memory, a spreadsheet, or the frontend.
 
 If `DATABASE_URL` is missing, waitlist registration fails clearly with HTTP 503.
 

@@ -33,7 +33,7 @@ const features = [
 const faqs = [
   {
     q: "What does FitCheck do?",
-    a: "FitCheck helps you dress better with clothes you already own. The product is not open for accounts yet.",
+    a: "FitCheck helps you dress better with clothes you already own.",
   },
   {
     q: "Do I need to buy new clothes?",
@@ -41,7 +41,7 @@ const faqs = [
   },
   {
     q: "When can I create an account?",
-    a: "Join the waitlist. Account signup starts in a later release.",
+    a: "You can create an account with email and password. The waitlist remains available if you want a note later.",
   },
   {
     q: "Will my clothing photos be public?",
@@ -184,7 +184,7 @@ export default async function Home({
             </h2>
             <p className="mt-4 max-w-xl text-muted-foreground">
               Leave an email for the waitlist. FitCheck stores it in the waitlist
-              database and does not create an account yet.
+              database. Creating an account is separate.
             </p>
             <WaitlistForm apiOrigin={apiOrigin} />
           </div>

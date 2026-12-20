@@ -118,7 +118,7 @@ export function WaitlistForm({ apiOrigin }: { apiOrigin: string }) {
         />
         <span>
           I agree that FitCheck may store this email to contact me about early
-          access. Account signup is not open yet.
+          access.
         </span>
       </label>
       {form.formState.errors.consent && (
