@@ -6,12 +6,16 @@ from pydantic import BaseModel
 
 from app.api.profile import router as profile_router
 from app.api.waitlist import router as waitlist_router
+from app.api.wardrobe import router as wardrobe_router
 from app.core.auth import TokenVerifier
 from app.core.config import Settings
 from app.core.rate_limit import SlidingWindowRateLimiter
 from app.repositories.profiles import ProfileRepository
 from app.repositories.waitlist import WaitlistRepository
+from app.repositories.wardrobe import WardrobeRepository
 from app.services.accounts import AccountDeletionService
+from app.services.ai.classify import OpenAIClothingClassifier
+from app.services.storage import WardrobeStorage
 
 
 class HealthResponse(BaseModel):
@@ -24,6 +28,17 @@ def create_app() -> FastAPI:
     app.state.settings = settings
     app.state.waitlist_repository = WaitlistRepository(settings.database_url)
     app.state.profile_repository = ProfileRepository(settings.database_url)
+    storage = WardrobeStorage(
+        settings.supabase_url,
+        settings.supabase_anon_key,
+        settings.signed_url_ttl_seconds,
+    )
+    app.state.wardrobe_repository = WardrobeRepository(settings.database_url, storage)
+    app.state.clothing_classifier = OpenAIClothingClassifier(
+        settings.openai_api_key,
+        settings.openai_model,
+    )
+    app.state.classify_limit = settings.classify_rate_limit_per_user_per_day
     app.state.token_verifier = TokenVerifier(
         settings.supabase_url,
         settings.supabase_anon_key,
@@ -48,6 +63,7 @@ def create_app() -> FastAPI:
     )
     app.include_router(waitlist_router)
     app.include_router(profile_router)
+    app.include_router(wardrobe_router)
 
     @app.get("/health")
     async def health() -> HealthResponse:

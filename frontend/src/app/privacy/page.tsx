@@ -15,8 +15,9 @@ export default function PrivacyPage() {
           Final privacy copy is not published yet. The waitlist stores an email
           address, a consent time, and optional campaign parameters. An account
           stores the email used to sign in, profile details, and style
-          preferences. Wardrobe photos are not collected until that feature
-          ships.
+          preferences. Wardrobe photos are stored privately. Classification
+          sends a clothing photo to OpenAI so FitCheck can suggest category,
+          color, and similar details. You can edit every suggested field.
         </p>
       </main>
       <SiteFooter />

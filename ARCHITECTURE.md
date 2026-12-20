@@ -2,7 +2,7 @@
 
 Approved architecture for FitCheck. Hugo approved all eight decisions in the architecture review. This document is the repository record of that design.
 
-Phase 3 implements email authentication, onboarding, profile preferences, remaining MVP tables, RLS, and the private wardrobe bucket. Later sections describe the approved design for phases that have not started.
+Phase 4 implements the authenticated wardrobe: private uploads, signed image URLs, search and filters, classification, and manual edits. Later sections describe the approved design for phases that have not started.
 
 ---
 
@@ -12,27 +12,27 @@ FitCheck helps people dress better with clothes they already own. The web app st
 
 ---
 
-## Phase 3 now
+## Phase 4 now
 
 What exists in this repository:
 
-| Piece | Phase 3 state |
+| Piece | Phase 4 state |
 | --- | --- |
-| `frontend/` | Marketing site, waitlist, email auth screens, onboarding, a minimal authenticated home, and settings. |
-| `backend/` | `GET /health`, `POST /api/v1/waitlist`, `GET`/`PATCH /api/v1/profile`, and `DELETE /api/v1/account`. |
-| Data | Waitlist plus Phase 3 tables with RLS. Local Auth uses the Supabase CLI stack. |
+| `frontend/` | Marketing site, auth, onboarding, app navigation, wardrobe upload and editing, settings. |
+| `backend/` | Health, waitlist, profile, account deletion, and wardrobe CRUD plus classification. |
+| Data | Waitlist and MVP tables with RLS. Wardrobe originals live in the private `wardrobe` bucket. |
 | Contract | FastAPI OpenAPI at `/openapi.json` and `/docs` is the backend contract. Frontend clients are hand-written against that schema. |
-| Auth | Supabase email/password, HTTP-only session cookies, server-side checks on `/onboarding` and `/app/*`. |
-| Storage | Private `wardrobe` bucket and ownership policies. Uploads start in Phase 4. |
-| Wardrobe UI, AI, weather | Not implemented. |
+| Auth | Supabase email/password. Wardrobe APIs require a verified email. |
+| Classification | OpenAI `gpt-6-luna` behind a provider interface. Missing `OPENAI_API_KEY` fails clearly. Uncertain fields stay suggestions. |
+| Outfit generation and weather | Not implemented. |
 | Analytics | PostHog stays off unless `NEXT_PUBLIC_POSTHOG_KEY` is set. Autocapture is off. |
 
 Local development:
 
 1. Copy `frontend/.env.example` and `backend/.env.example`.
 2. Start local Supabase, apply migrations, and set the ignored env files from `supabase status`.
-3. Run FastAPI and confirm `GET /health`, waitlist writes, and authenticated profile reads.
-4. Run Next.js, create an account, confirm the local Auth email, and finish onboarding.
+3. Optionally set `OPENAI_API_KEY` for classification.
+4. Run FastAPI and Next.js, verify an account, and upload clothing from `/app/wardrobe`.
 
 Exact commands are in `README.md`.
 
