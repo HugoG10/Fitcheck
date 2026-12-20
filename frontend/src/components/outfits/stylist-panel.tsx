@@ -270,9 +270,7 @@ export function WeatherSummary({ weather }: { weather: WeatherResponse }) {
     return (
       <div>
         <p>{weather.message ?? "Weather is unavailable."}</p>
-        <p className="mt-2 text-sm text-muted-foreground">
-          <a href="https://open-meteo.com/">{weather.attribution}</a>
-        </p>
+        <WeatherAttribution attribution={weather.attribution} />
       </div>
     );
   }
@@ -287,9 +285,18 @@ export function WeatherSummary({ weather }: { weather: WeatherResponse }) {
           .filter(Boolean)
           .join(" · ")}
       </p>
-      <p className="mt-2 text-sm text-muted-foreground">
-        <a href="https://open-meteo.com/">{weather.attribution}</a>
-      </p>
+      <WeatherAttribution attribution={weather.attribution} />
     </div>
+  );
+}
+
+function WeatherAttribution({ attribution }: { attribution: string }) {
+  return (
+    <p className="mt-2 text-sm text-muted-foreground">
+      <a href="https://open-meteo.com/">{attribution}</a>
+      {" · "}
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>
+      {". City names use GeoNames via Open-Meteo. FitCheck shortens the forecast into a condition label."}
+    </p>
   );
 }

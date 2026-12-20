@@ -2,7 +2,7 @@
 
 Approved architecture for FitCheck. Hugo approved all eight decisions in the architecture review. This document is the repository record of that design.
 
-Phase 6 adds account export, security checks, automated tests, and host configuration for Vercel and Railway. The hosted services and beta recruiting have not started. Later sections describe the approved design for phases that have not started.
+Phase 6 adds account export, security checks, automated tests, host configuration for Vercel and Railway, and the Open-Meteo beta license check. The hosted services and beta recruiting have not started. Later sections describe the approved design for phases that have not started.
 
 ---
 
@@ -265,8 +265,10 @@ Cost controls: one classification per upload, metadata-only generation when poss
 - Browser geolocation runs only if the user chooses that action.
 - Generation and the home page still work when weather is missing. The UI says weather is unavailable.
 - Cache the latest successful conditions to survive a short provider outage.
-- Display attribution required by Open-Meteo's data license.
-- Free Open-Meteo access is for non-commercial use. Switch to the commercial customer API, or another provider, before FitCheck operates as a commercial product.
+- Display attribution required by Open-Meteo's data license: `Weather data by Open-Meteo.com` linked to https://open-meteo.com/, a CC BY 4.0 link, GeoNames credit for city lookup, and a note that FitCheck shortens the forecast into a condition label.
+- Free Open-Meteo access is for non-commercial use, with limits of 10,000 calls per day, 5,000 per hour, and 600 per minute. Open-Meteo allows free-API beta testing. A non-commercial beta with no subscriptions, ads, or paid features can use the free forecast and geocoding APIs.
+- Switch to the commercial customer API, or another provider, before FitCheck operates as a commercial product. That paid plan must cover both geocoding and forecast calls.
+- Shared hosts such as Railway can hit the free IP limits sooner than a dedicated server. The 30-minute weather cache reduces repeat calls.
 
 ---
 
