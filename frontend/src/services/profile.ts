@@ -44,6 +44,32 @@ export async function updateProfile(
   return requestProfile(apiOrigin, accessToken, "PATCH", payload);
 }
 
+export async function exportAccount(
+  apiOrigin: string,
+  accessToken: string,
+): Promise<Record<string, unknown>> {
+  const response = await fetch(`${apiOrigin}/api/v1/account/export`, {
+    headers: { Authorization: `Bearer ${accessToken}` },
+    cache: "no-store",
+    signal: AbortSignal.timeout(20000),
+  });
+  const data: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new Error(
+      data &&
+        typeof data === "object" &&
+        "message" in data &&
+        typeof data.message === "string"
+        ? data.message
+        : "Could not export your data.",
+    );
+  }
+  if (!data || typeof data !== "object") {
+    throw new Error("Could not export your data.");
+  }
+  return data as Record<string, unknown>;
+}
+
 export async function deleteAccount(
   apiOrigin: string,
   accessToken: string,

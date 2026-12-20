@@ -58,6 +58,9 @@ class TokenVerifier:
         if not isinstance(user_id, str) or not user_id:
             raise InvalidTokenError("Token is missing a subject")
         profile = self._load_auth_user(token)
+        profile_id = profile.get("id")
+        if isinstance(profile_id, str) and profile_id != user_id:
+            raise InvalidTokenError("Token subject does not match the signed-in user")
         return AuthenticatedUser(
             id=user_id,
             email=profile.get("email")

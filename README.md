@@ -1,6 +1,6 @@
 # FitCheck
 
-Phase 5 adds outfit generation from clothes you own, a lookbook, and weather from a saved city.
+Phase 6 adds account export, tighter security checks, and automated tests. Hosted beta deployment is not configured in this repository.
 
 ## Requirements
 
@@ -75,7 +75,7 @@ curl -sS -X POST http://localhost:8000/api/v1/waitlist \
   -d '{"email":"you@example.com","consent":true}'
 ```
 
-Authenticated profile and wardrobe routes expect `Authorization: Bearer <access_token>`. FastAPI verifies the Supabase JWT and loads the user id from the token. Wardrobe routes also require a verified email.
+Authenticated profile, wardrobe, outfit, weather, and export routes expect `Authorization: Bearer <access_token>`. FastAPI verifies the Supabase JWT and loads the user id from the token. Wardrobe and stylist routes also require a verified email. `GET /api/v1/account/export` returns the signed-in user's profile, wardrobe metadata, outfits, and usage records.
 
 Set `OPENAI_API_KEY` in `backend/.env` to classify clothing and propose outfits. If the key is empty, uploads and manual edits still work, `POST /api/v1/wardrobe/classify` returns `503`, and outfit generation uses the wardrobe rules. The default model is `gpt-6-luna`. Weather uses Open-Meteo and a city saved on the profile.
 

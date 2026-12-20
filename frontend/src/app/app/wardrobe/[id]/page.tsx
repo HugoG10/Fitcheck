@@ -29,6 +29,7 @@ export default async function WardrobeItemPage({
           // Signed URLs are short-lived and issued by FastAPI.
           // eslint-disable-next-line @next/next/no-img-element
           <img
+            decoding="async"
             src={item.image_url}
             alt={item.name ?? "Clothing item"}
             className="aspect-[4/5] w-full object-cover"

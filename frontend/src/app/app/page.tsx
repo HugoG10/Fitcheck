@@ -72,6 +72,8 @@ export default async function AppHomePage() {
                       src={item.image_url}
                       alt={item.name ?? "Clothing item"}
                       className="aspect-[4/5] w-full object-cover"
+                      loading="lazy"
+                      decoding="async"
                     />
                   ) : (
                     <div className="aspect-[4/5] border border-border bg-card" />

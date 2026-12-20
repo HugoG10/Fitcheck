@@ -38,16 +38,7 @@ class AccountDeletionService:
     def _delete_storage(self, user_id: str) -> None:
         assert self.supabase_url is not None
         assert self.service_role_key is not None
-        listed = self._request(
-            "POST",
-            f"{self.supabase_url}/storage/v1/object/list/wardrobe",
-            {"prefix": user_id, "limit": 1000},
-        )
-        names: list[str] = []
-        if isinstance(listed, list):
-            for entry in listed:
-                if isinstance(entry, dict) and isinstance(entry.get("name"), str):
-                    names.append(f"{user_id}/{entry['name']}")
+        names = self._object_paths(user_id)
         if not names:
             return
         self._request(
@@ -55,6 +46,33 @@ class AccountDeletionService:
             f"{self.supabase_url}/storage/v1/object/wardrobe",
             {"prefixes": names},
         )
+
+    def _object_paths(self, prefix: str) -> list[str]:
+        paths: list[str] = []
+        offset = 0
+        while True:
+            listed = self._request(
+                "POST",
+                f"{self.supabase_url}/storage/v1/object/list/wardrobe",
+                {"prefix": prefix, "limit": 1000, "offset": offset},
+            )
+            if not isinstance(listed, list) or not listed:
+                break
+            for entry in listed:
+                if not isinstance(entry, dict) or not isinstance(
+                    entry.get("name"), str
+                ):
+                    continue
+                child = f"{prefix}/{entry['name']}"
+                # Folder entries have no object id. Recurse so nested originals are removed.
+                if entry.get("id") is None:
+                    paths.extend(self._object_paths(child))
+                else:
+                    paths.append(child)
+            if len(listed) < 1000:
+                break
+            offset += 1000
+        return paths
 
     def _delete_auth_user(self, user_id: str) -> None:
         assert self.supabase_url is not None

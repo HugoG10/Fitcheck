@@ -1,6 +1,6 @@
 # FitCheck roadmap
 
-Status: architecture approved. Phases 1 through 5 are complete. Later phases have not started.
+Status: architecture approved. Phases 1 through 5 are complete. Phase 6 is in progress. Later phases have not started.
 
 Work stops at the end of each phase for verification. Deferred MVP cuts stay deferred unless Hugo restores them: TanStack Query, Motion, background removal, Stripe, Resend, and lookbook collections.
 
@@ -96,6 +96,8 @@ Out of scope: lookbook collections, unless restored. Personalization that retrai
 ---
 
 ## Phase 6 — Testing and beta launch
+
+**Status: in progress.** Repository checks, export, and tests can land before hosted beta. Deployment, SMTP confirmation, tester recruiting, and cost monitoring need hosting and mail setup that is not in this repository.
 
 - Tighten onboarding from beta observation.
 - Audit auth, RLS, storage, CORS, rate limits, and deletion.

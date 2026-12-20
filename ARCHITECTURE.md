@@ -2,7 +2,7 @@
 
 Approved architecture for FitCheck. Hugo approved all eight decisions in the architecture review. This document is the repository record of that design.
 
-Phase 5 implements outfit generation, the lookbook, and weather. Later sections describe the approved design for phases that have not started.
+Phase 6 adds account export, security checks, and automated tests. Hosted deployment and beta recruiting have not started. Later sections describe the approved design for phases that have not started.
 
 ---
 
@@ -12,17 +12,17 @@ FitCheck helps people dress better with clothes they already own. The web app st
 
 ---
 
-## Phase 5 now
+## Phase 6 now
 
 What exists in this repository:
 
-| Piece | Phase 5 state |
+| Piece | Phase 6 state |
 | --- | --- |
-| `frontend/` | Marketing site, auth, onboarding, wardrobe, stylist, lookbook, and settings. |
-| `backend/` | Health, waitlist, profile, wardrobe, outfit generation, lookbook, and weather. |
+| `frontend/` | Marketing site, auth, onboarding, wardrobe, stylist, lookbook, settings, and data export. |
+| `backend/` | Health, waitlist, profile, wardrobe, outfits, weather, account export, and account deletion. |
 | Data | Waitlist and MVP tables with RLS. Wardrobe originals live in the private `wardrobe` bucket. |
 | Contract | FastAPI OpenAPI at `/openapi.json` and `/docs` is the backend contract. Frontend clients are hand-written against that schema. |
-| Auth | Supabase email/password. Wardrobe and stylist APIs require a verified email. |
+| Auth | Supabase email/password. Wardrobe and stylist APIs require a verified email. Export and deletion require a signed-in user. |
 | Classification | OpenAI `gpt-6-luna` behind a provider interface. Missing `OPENAI_API_KEY` fails clearly. Uncertain fields stay suggestions. |
 | Outfit generation and weather | Generation uses owned wardrobe metadata. Invalid or unavailable model output falls back to wardrobe rules. Weather comes from Open-Meteo and a saved city. |
 | Analytics | PostHog stays off unless `NEXT_PUBLIC_POSTHOG_KEY` is set. Autocapture is off. |
