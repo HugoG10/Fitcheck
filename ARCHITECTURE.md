@@ -2,7 +2,7 @@
 
 Approved architecture for FitCheck. Hugo approved all eight decisions in the architecture review. This document is the repository record of that design.
 
-Phase 4 implements the authenticated wardrobe: private uploads, signed image URLs, search and filters, classification, and manual edits. Later sections describe the approved design for phases that have not started.
+Phase 5 implements outfit generation, the lookbook, and weather. Later sections describe the approved design for phases that have not started.
 
 ---
 
@@ -12,19 +12,19 @@ FitCheck helps people dress better with clothes they already own. The web app st
 
 ---
 
-## Phase 4 now
+## Phase 5 now
 
 What exists in this repository:
 
-| Piece | Phase 4 state |
+| Piece | Phase 5 state |
 | --- | --- |
-| `frontend/` | Marketing site, auth, onboarding, app navigation, wardrobe upload and editing, settings. |
-| `backend/` | Health, waitlist, profile, account deletion, and wardrobe CRUD plus classification. |
+| `frontend/` | Marketing site, auth, onboarding, wardrobe, stylist, lookbook, and settings. |
+| `backend/` | Health, waitlist, profile, wardrobe, outfit generation, lookbook, and weather. |
 | Data | Waitlist and MVP tables with RLS. Wardrobe originals live in the private `wardrobe` bucket. |
 | Contract | FastAPI OpenAPI at `/openapi.json` and `/docs` is the backend contract. Frontend clients are hand-written against that schema. |
-| Auth | Supabase email/password. Wardrobe APIs require a verified email. |
+| Auth | Supabase email/password. Wardrobe and stylist APIs require a verified email. |
 | Classification | OpenAI `gpt-6-luna` behind a provider interface. Missing `OPENAI_API_KEY` fails clearly. Uncertain fields stay suggestions. |
-| Outfit generation and weather | Not implemented. |
+| Outfit generation and weather | Generation uses owned wardrobe metadata. Invalid or unavailable model output falls back to wardrobe rules. Weather comes from Open-Meteo and a saved city. |
 | Analytics | PostHog stays off unless `NEXT_PUBLIC_POSTHOG_KEY` is set. Autocapture is off. |
 
 Local development:
@@ -32,7 +32,7 @@ Local development:
 1. Copy `frontend/.env.example` and `backend/.env.example`.
 2. Start local Supabase, apply migrations, and set the ignored env files from `supabase status`.
 3. Optionally set `OPENAI_API_KEY` for classification.
-4. Run FastAPI and Next.js, verify an account, and upload clothing from `/app/wardrobe`.
+4. Run FastAPI and Next.js, verify an account, upload clothing, and generate outfits from `/app/stylist`.
 
 Exact commands are in `README.md`.
 

@@ -18,6 +18,9 @@ export default function PrivacyPage() {
           preferences. Wardrobe photos are stored privately. Classification
           sends a clothing photo to OpenAI so FitCheck can suggest category,
           color, and similar details. You can edit every suggested field.
+          Outfit suggestions use stored clothing details, not a second photo
+          upload. A city you save is sent to Open-Meteo for weather. Browser
+          location is used only if you choose that action, and it is not stored.
         </p>
       </main>
       <SiteFooter />

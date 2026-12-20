@@ -60,6 +60,7 @@ export type WardrobeQuery = {
   color?: string;
   style?: string;
   season?: string;
+  limit?: number;
 };
 
 type ErrorResponse = { message: string };
@@ -71,8 +72,8 @@ export async function listWardrobe(
 ): Promise<WardrobeListResponse> {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(query)) {
-    if (value) {
-      params.set(key, value);
+    if (value !== undefined && value !== "") {
+      params.set(key, String(value));
     }
   }
   const suffix = params.size > 0 ? `?${params.toString()}` : "";

@@ -1,6 +1,6 @@
 # FitCheck roadmap
 
-Status: architecture approved. Phases 1 through 3 are complete. Phase 4 is the current implementation. Later phases have not started.
+Status: architecture approved. Phases 1 through 5 are complete. Later phases have not started.
 
 Work stops at the end of each phase for verification. Deferred MVP cuts stay deferred unless Hugo restores them: TanStack Query, Motion, background removal, Stripe, Resend, and lookbook collections.
 
@@ -76,6 +76,8 @@ Out of scope: background removal and TanStack Query, unless restored.
 ---
 
 ## Phase 5 — AI personal stylist
+
+**Status: complete.**
 
 - Implement deterministic compatibility rules and wardrobe filters.
 - Generate up to three outfits from clothes the user owns.

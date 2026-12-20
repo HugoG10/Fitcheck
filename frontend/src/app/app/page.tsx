@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { TodayPanel } from "@/components/outfits/today-panel";
 import { Button } from "@/components/ui/button";
 import { apiOrigin } from "@/lib/config";
 import { requireUser } from "@/lib/session";
@@ -21,8 +22,8 @@ export default async function AppHomePage() {
     <main className="mx-auto max-w-6xl px-6 py-16">
       <h1 className="font-serif text-4xl">Hello, {name}.</h1>
       <p className="mt-4 max-w-2xl text-muted-foreground">
-        Start with the clothes you already own. Outfit generation and weather
-        arrive in the next phase.
+        Start with the clothes you already own. Recommendations use that
+        wardrobe, plus weather when a city is saved.
       </p>
       {!profile.email_verified && (
         <p className="mt-6 text-sm text-muted-foreground">
@@ -46,6 +47,10 @@ export default async function AppHomePage() {
             <Link href="/app/wardrobe">Add clothing</Link>
           </Button>
         </section>
+      )}
+
+      {profile.email_verified && wardrobe && wardrobe.items.length > 0 && (
+        <TodayPanel apiOrigin={apiOrigin} accessToken={accessToken} />
       )}
 
       {wardrobe && wardrobe.items.length > 0 && (
