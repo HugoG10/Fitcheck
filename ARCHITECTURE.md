@@ -2,7 +2,7 @@
 
 Approved architecture for FitCheck. Hugo approved all eight decisions in the architecture review. This document is the repository record of that design.
 
-Phase 6 adds account export, security checks, and automated tests. Hosted deployment and beta recruiting have not started. Later sections describe the approved design for phases that have not started.
+Phase 6 adds account export, security checks, automated tests, and host configuration for Vercel and Railway. The hosted services and beta recruiting have not started. Later sections describe the approved design for phases that have not started.
 
 ---
 
@@ -293,7 +293,7 @@ Phase 1 has no analytics SDK.
 | Auth, Postgres, Storage | Supabase |
 | Source and CI | GitHub and GitHub Actions |
 
-Phase 1 does not deploy. Production hosting comes after later phases.
+Phase 6 adds `frontend/vercel.json`, `backend/Dockerfile`, and [DEPLOY.md](DEPLOY.md). Creating the hosted projects still needs Vercel, Railway, and Supabase accounts. Production Auth email still needs SMTP before external testers are invited.
 
 Environments: local, and production after beta. A staging Supabase project is useful before public launch and is not required for Phase 1.
 
