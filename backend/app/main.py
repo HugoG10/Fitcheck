@@ -4,7 +4,10 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
+from app.api.waitlist import router as waitlist_router
 from app.core.config import Settings
+from app.core.rate_limit import SlidingWindowRateLimiter
+from app.repositories.waitlist import WaitlistRepository
 
 
 class HealthResponse(BaseModel):
@@ -14,12 +17,20 @@ class HealthResponse(BaseModel):
 def create_app() -> FastAPI:
     settings = Settings()
     app = FastAPI(title="FitCheck API", debug=settings.app_env == "development")
+    app.state.settings = settings
+    app.state.waitlist_repository = WaitlistRepository(settings.database_url)
+    app.state.waitlist_limiter = SlidingWindowRateLimiter(
+        settings.waitlist_rate_limit_per_ip_per_hour,
+        3600,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_methods=["GET"],
+        allow_methods=["GET", "POST"],
+        allow_headers=["Content-Type"],
         allow_credentials=False,
     )
+    app.include_router(waitlist_router)
 
     @app.get("/health")
     async def health() -> HealthResponse:

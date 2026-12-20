@@ -1,6 +1,6 @@
 # FitCheck roadmap
 
-Status: architecture approved. Phase 1 is the current and only implementation in this repository. Later phases have not started.
+Status: architecture approved. Phase 1 is complete. Phase 2 is the current implementation. Later phases have not started.
 
 Work stops at the end of each phase for verification. Deferred MVP cuts stay deferred unless Hugo restores them: TanStack Query, Motion, background removal, Stripe, Resend, and lookbook collections.
 
@@ -8,7 +8,7 @@ Work stops at the end of each phase for verification. Deferred MVP cuts stay def
 
 ## Phase 1 — Project foundation
 
-**Status: complete when this branch is verified.**
+**Status: complete.**
 
 Done after approval:
 
@@ -27,10 +27,12 @@ Out of scope: landing page, auth, database, AI, analytics, waitlist, deployment.
 
 ## Phase 2 — Marketing website
 
+**Status: complete.**
+
 - Build the responsive landing page and visual identity.
 - Use clearly labeled demonstration data. Do not fabricate testimonials, reviews, user counts, or partnerships.
 - Implement waitlist registration: validation, duplicate prevention, consent, abuse prevention, secure storage.
-- **The Phase 2 waitlist requires a database at that time.** Create the Supabase project and the `waitlist` table (and RLS) as part of Phase 2. Do not store emails in the frontend, memory, or a spreadsheet. Auth screens can still wait for Phase 3.
+- **The Phase 2 waitlist requires a database at that time.** Apply the `waitlist` migration and RLS. Local development may use Postgres. Production should use Supabase. Do not store emails in the frontend, memory, or a spreadsheet. Auth screens can still wait for Phase 3.
 - Configure SEO metadata and social sharing tags.
 - Add PostHog for landing and waitlist events, plus UTM capture. Keep autocapture from collecting form contents.
 - Use CSS for subtle motion unless Motion is restored.

@@ -2,7 +2,7 @@
 
 Approved architecture for FitCheck. Hugo approved all eight decisions in the architecture review. This document is the repository record of that design.
 
-Phase 1 implements only the local Next.js and FastAPI foundation, `GET /health`, environment examples, and CI. Later sections describe the approved design for phases that have not started.
+Phase 2 implements the marketing site, waitlist storage, SEO metadata, and optional PostHog marketing events. Later sections describe the approved design for phases that have not started.
 
 ---
 
@@ -12,23 +12,26 @@ FitCheck helps people dress better with clothes they already own. The web app st
 
 ---
 
-## Phase 1 now
+## Phase 2 now
 
 What exists in this repository:
 
-| Piece | Phase 1 state |
+| Piece | Phase 2 state |
 | --- | --- |
-| `frontend/` | Next.js App Router, strict TypeScript, Tailwind, FitCheck CSS tokens, shadcn-style `Button`, foundation page that calls `GET /health`. |
-| `backend/` | FastAPI app, settings validated at startup, explicit CORS origins, `GET /health`. |
-| Contract | FastAPI OpenAPI at `/openapi.json` and `/docs` is the backend contract. The frontend health client is hand-written against that schema. |
-| Data, auth, waitlist, AI, weather, analytics | Not implemented. |
+| `frontend/` | Marketing landing page, waitlist form, privacy and terms placeholders, sign-in and register notices, SEO tags. |
+| `backend/` | `GET /health` and `POST /api/v1/waitlist` with validation, duplicate prevention, honeypot, and IP rate limiting. |
+| Data | `waitlist` table with RLS. FastAPI writes with `DATABASE_URL`. |
+| Contract | FastAPI OpenAPI at `/openapi.json` and `/docs` is the backend contract. Frontend clients are hand-written against that schema. |
+| Auth, wardrobe, AI, weather | Not implemented. |
+| Analytics | PostHog stays off unless `NEXT_PUBLIC_POSTHOG_KEY` is set. Autocapture is off. |
 
 Local development:
 
 1. Copy `frontend/.env.example` and `backend/.env.example`.
-2. Run FastAPI and confirm `GET /health`.
-3. Run Next.js and confirm the foundation page can reach the API.
-4. From Phase 3, point both apps at a development Supabase project.
+2. Create Postgres, apply the waitlist migration, and set `DATABASE_URL`.
+3. Run FastAPI and confirm `GET /health` and `POST /api/v1/waitlist`.
+4. Run Next.js and submit the waitlist form.
+5. From Phase 3, point both apps at a development Supabase project for Auth and remaining tables.
 
 Exact commands are in `README.md`.
 
@@ -199,7 +202,9 @@ Rules:
 - RLS enabled on every table
 - Migrations live in `supabase/migrations/`
 
-Phase 2 waitlist storage uses Supabase Postgres through FastAPI. Auth screens can wait for Phase 3. Do not persist waitlist emails in memory, a spreadsheet, or the frontend.
+Phase 2 waitlist storage uses Postgres through FastAPI. Local development may use a local Postgres database. Production should use the Supabase Postgres connection string. Auth screens wait for Phase 3. Do not persist waitlist emails in memory, a spreadsheet, or the frontend.
+
+If `DATABASE_URL` is missing, waitlist registration fails clearly with HTTP 503.
 
 Image bytes are never stored in Postgres.
 
@@ -264,9 +269,9 @@ Cost controls: one classification per upload, metadata-only generation when poss
 
 ## Analytics
 
-PostHog starts in Phase 2.
+PostHog starts in Phase 2 and stays disabled until a project key is configured.
 
-Allowed events include: landing visit, waitlist registration, account created, onboarding completed, first clothing item uploaded, first outfit generated, outfit saved, recommendation liked or disliked, returning user.
+Phase 2 events: `landing_visited`, `waitlist_registered`. Later events include account created, onboarding completed, first clothing item uploaded, first outfit generated, outfit saved, recommendation liked or disliked, returning user.
 
 Forbidden payloads: clothing images, signed URLs, wardrobe attributes, stylist prompts, email addresses, precise coordinates.
 

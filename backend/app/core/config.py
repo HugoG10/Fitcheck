@@ -9,6 +9,8 @@ class Settings(BaseSettings):
 
     app_env: Literal["development", "production"]
     cors_origins: list[str] = Field(min_length=1)
+    database_url: str | None = None
+    waitlist_rate_limit_per_ip_per_hour: int = Field(default=5, ge=1, le=100)
 
     @field_validator("cors_origins")
     @classmethod
@@ -28,3 +30,12 @@ class Settings(BaseSettings):
             ):
                 raise ValueError("Expected an exact HTTP(S) origin without a path")
         return origins
+
+    @field_validator("database_url")
+    @classmethod
+    def validate_database_url(cls, value: str | None) -> str | None:
+        if value is None or value == "":
+            return None
+        if not value.startswith(("postgresql://", "postgres://")):
+            raise ValueError("DATABASE_URL must be a Postgres connection string")
+        return value
