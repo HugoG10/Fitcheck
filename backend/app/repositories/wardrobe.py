@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+from builtins import list as List
 from dataclasses import dataclass
 from datetime import datetime
 from uuid import uuid4
@@ -289,6 +290,20 @@ class WardrobeRepository:
                 ),
             )
             connection.commit()
+
+    def list_owned(self, user: AuthenticatedUser) -> List[WardrobeItem]:
+        with self._connection(user) as connection:
+            rows = connection.execute(
+                """
+                select *
+                from public.wardrobe_items
+                where user_id = %s
+                order by created_at desc
+                limit 200
+                """,
+                (user.id,),
+            ).fetchall()
+        return [self._to_item(user, row) for row in rows]
 
     def classifications_today(self, user: AuthenticatedUser) -> int:
         with self._connection(user) as connection:

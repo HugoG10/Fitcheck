@@ -1,6 +1,6 @@
 # FitCheck
 
-Phase 4 adds the digital wardrobe: private photo upload, classification, search, and edits. Outfit generation and weather are not implemented.
+Phase 5 adds outfit generation from clothes you own, a lookbook, and weather from a saved city.
 
 ## Requirements
 
@@ -77,7 +77,7 @@ curl -sS -X POST http://localhost:8000/api/v1/waitlist \
 
 Authenticated profile and wardrobe routes expect `Authorization: Bearer <access_token>`. FastAPI verifies the Supabase JWT and loads the user id from the token. Wardrobe routes also require a verified email.
 
-Set `OPENAI_API_KEY` in `backend/.env` to classify clothing. If the key is empty, uploads and manual edits still work, and `POST /api/v1/wardrobe/classify` returns `503`. The default model is `gpt-6-luna`.
+Set `OPENAI_API_KEY` in `backend/.env` to classify clothing and propose outfits. If the key is empty, uploads and manual edits still work, `POST /api/v1/wardrobe/classify` returns `503`, and outfit generation uses the wardrobe rules. The default model is `gpt-6-luna`. Weather uses Open-Meteo and a city saved on the profile.
 
 ### Frontend
 
@@ -130,7 +130,7 @@ GitHub Actions runs frontend lint, typecheck, and build, plus backend lint, type
 
 | File | Variables |
 | --- | --- |
-| `backend/.env.example` | `APP_ENV`, `CORS_ORIGINS`, `DATABASE_URL`, `WAITLIST_RATE_LIMIT_PER_IP_PER_HOUR`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `CLASSIFY_RATE_LIMIT_PER_USER_PER_DAY` |
+| `backend/.env.example` | `APP_ENV`, `CORS_ORIGINS`, `DATABASE_URL`, `WAITLIST_RATE_LIMIT_PER_IP_PER_HOUR`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET`, `OPENAI_API_KEY`, `OPENAI_MODEL`, `CLASSIFY_RATE_LIMIT_PER_USER_PER_DAY`, `GENERATE_RATE_LIMIT_PER_USER_PER_DAY` |
 | `frontend/.env.example` | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
 
 Do not put secrets in git. Do not put `DATABASE_URL` or `SUPABASE_SERVICE_ROLE_KEY` in frontend env files.

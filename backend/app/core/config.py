@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     openai_api_key: str | None = None
     openai_model: str = "gpt-6-luna"
     classify_rate_limit_per_user_per_day: int = Field(default=20, ge=1, le=200)
+    generate_rate_limit_per_user_per_day: int = Field(default=20, ge=1, le=200)
     signed_url_ttl_seconds: int = Field(default=60, ge=15, le=600)
 
     @field_validator("cors_origins")
