@@ -16,6 +16,10 @@ class Settings(BaseSettings):
     supabase_service_role_key: str | None = None
     supabase_jwt_secret: str | None = None
     supabase_jwt_audience: str = "authenticated"
+    openai_api_key: str | None = None
+    openai_model: str = "gpt-6-luna"
+    classify_rate_limit_per_user_per_day: int = Field(default=20, ge=1, le=200)
+    signed_url_ttl_seconds: int = Field(default=60, ge=15, le=600)
 
     @field_validator("cors_origins")
     @classmethod
@@ -50,6 +54,7 @@ class Settings(BaseSettings):
         "supabase_anon_key",
         "supabase_service_role_key",
         "supabase_jwt_secret",
+        "openai_api_key",
         mode="before",
     )
     @classmethod
