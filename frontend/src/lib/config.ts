@@ -9,6 +9,11 @@ function publicOrigin(name: string, value: string | undefined): string {
   return url.origin;
 }
 
+function optionalPublicValue(value: string | undefined): string | undefined {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : undefined;
+}
+
 export const appOrigin = publicOrigin(
   "NEXT_PUBLIC_APP_URL",
   process.env.NEXT_PUBLIC_APP_URL,
@@ -17,3 +22,7 @@ export const apiOrigin = publicOrigin(
   "NEXT_PUBLIC_API_URL",
   process.env.NEXT_PUBLIC_API_URL,
 );
+export const posthogKey = optionalPublicValue(process.env.NEXT_PUBLIC_POSTHOG_KEY);
+export const posthogHost =
+  optionalPublicValue(process.env.NEXT_PUBLIC_POSTHOG_HOST) ??
+  "https://us.i.posthog.com";

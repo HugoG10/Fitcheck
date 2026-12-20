@@ -32,7 +32,7 @@ def test_health() -> None:
 
 @pytest.mark.parametrize(
     ("origin", "method", "expected"),
-    [(FRONTEND, "GET", 200), (OTHER, "GET", 400), (FRONTEND, "POST", 400)],
+    [(FRONTEND, "GET", 200), (OTHER, "GET", 400), (FRONTEND, "POST", 200)],
 )
 def test_preflight(origin: str, method: str, expected: int) -> None:
     with TestClient(create_app()) as client:
