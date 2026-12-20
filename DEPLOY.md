@@ -18,7 +18,7 @@ Keep the service role key, database URL, JWT secret, and OpenAI key on Railway o
 
 1. Create a Supabase project.
 2. Apply every file in `supabase/migrations/` in filename order.
-3. Confirm the private `wardrobe` bucket and its policies exist.
+3. Confirm the private `wardrobe` bucket and its policies exist. The hosted FitCheck project already has these migrations. Do not put the project keys in git.
 4. Set the Auth site URL to the Vercel origin.
 5. Add these exact redirect URLs:
    - `https://<vercel-host>/auth/callback`
@@ -102,7 +102,8 @@ Switch to Open-Meteo's commercial customer API, or another provider, before FitC
 
 ## Still required from Hugo
 
-- Vercel, Railway, and hosted Supabase projects
+- Vercel and Railway projects
 - Production secrets, entered in those dashboards and never committed
+- Hosted Supabase Auth URLs, after the Vercel origin exists
 - SMTP sender that delivers Auth mail
 - Beta testers, after the smoke check and SMTP confirmation

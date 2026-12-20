@@ -2,7 +2,7 @@
 
 Approved architecture for FitCheck. Hugo approved all eight decisions in the architecture review. This document is the repository record of that design.
 
-Phase 6 adds account export, security checks, automated tests, host configuration for Vercel and Railway, and the Open-Meteo beta license check. The hosted services and beta recruiting have not started. Later sections describe the approved design for phases that have not started.
+Phase 6 adds account export, security checks, automated tests, host configuration for Vercel and Railway, and the Open-Meteo beta license check. The hosted Supabase project exists. Vercel, Railway, and beta recruiting have not started. Later sections describe the approved design for phases that have not started.
 
 ---
 
@@ -295,7 +295,7 @@ Phase 1 has no analytics SDK.
 | Auth, Postgres, Storage | Supabase |
 | Source and CI | GitHub and GitHub Actions |
 
-Phase 6 adds `frontend/vercel.json`, `backend/Dockerfile`, and [DEPLOY.md](DEPLOY.md). Creating the hosted projects still needs Vercel, Railway, and Supabase accounts. Production Auth email still needs SMTP before external testers are invited.
+Phase 6 adds `frontend/vercel.json`, `backend/Dockerfile`, and [DEPLOY.md](DEPLOY.md). The hosted Supabase project holds the repository migrations. Creating the Vercel and Railway projects still needs those accounts. Production Auth email still needs SMTP before external testers are invited.
 
 Environments: local, and production after beta. A staging Supabase project is useful before public launch and is not required for Phase 1.
 
