@@ -1,0 +1,51 @@
+---
+description: FitCheck security, privacy, and secret handling
+alwaysApply: true
+---
+
+# FitCheck security and privacy
+
+Clothing photos, wardrobe metadata, and account data are private.
+
+## Secrets
+
+- Never commit secrets.
+- Never put `SUPABASE_SERVICE_ROLE_KEY`, `OPENAI_API_KEY`, or other server secrets in frontend env vars or client bundles.
+- The frontend may use the Supabase URL and anon/publishable key only.
+- `.env.example` files contain names and comments, never real values.
+
+## Auth and access
+
+- Validate Supabase JWTs on the server for every authenticated API route.
+- Derive the user id from the token. Ignore user ids supplied by the client.
+- Check resource ownership in FastAPI and enforce RLS on every user table.
+- Use the service role only for waitlist inserts and account deletion.
+- Protect `/onboarding` and `/app/*` with server-side session checks. UI redirects are not sufficient.
+- Require email verification before wardrobe and stylist access.
+- Production Auth email needs a configured SMTP provider before sending verification or password-reset mail to external users.
+
+## Storage and uploads
+
+- Keep the wardrobe bucket private.
+- Store images in Storage, not in Postgres.
+- Accept JPEG, PNG, and WebP only, with a size cap.
+- Serve images with short-lived signed URLs after an ownership check.
+- Delete storage objects when the item or account is deleted.
+
+## AI and third parties
+
+- Treat uploads, user text, and model output as untrusted.
+- The model must not run database operations or bypass ID validation.
+- Send clothing images to OpenAI only for classification, and disclose that processing in privacy copy.
+- Prefer stored metadata over re-sending images for outfit generation.
+- Do not send wardrobe contents, images, signed URLs, stylist prompts, emails, or precise location to PostHog.
+
+## Abuse and operations
+
+- Rate-limit waitlist, classify, and generate.
+- Configure explicit CORS origins.
+- Do not log tokens, secrets, image bytes, or signed URLs.
+- Collect the minimum personal data the current phase needs.
+- Phase 2 waitlist rows live in Postgres with unique email and insert-only public access.
+- Weather uses a city. Request browser location only after an explicit user action.
+- Account deletion removes auth identity, rows, and images.

@@ -1,0 +1,43 @@
+---
+description: FitCheck engineering standards, stack, and phase discipline
+alwaysApply: true
+---
+
+# FitCheck engineering
+
+Hugo maintains this codebase. Prefer simple, readable solutions and explain non-obvious decisions.
+
+## Stack
+
+- Frontend: Next.js App Router, React, strict TypeScript, Tailwind CSS, shadcn/ui, Lucide, React Hook Form, Zod
+- Backend: Python, FastAPI, Pydantic, REST, Pytest
+- Data: Supabase Postgres, Auth, Storage, RLS
+- AI: OpenAI behind a provider abstraction, structured outputs
+- Weather: Open-Meteo, called from FastAPI
+- Hosting: Vercel, Railway, Supabase, GitHub Actions
+
+Do not add TanStack Query, Motion, Stripe, Resend, background-removal SDKs, Redis, or a job queue unless Hugo approved that item.
+
+## Structure
+
+- `frontend/` and `backend/` stay separate.
+- FastAPI is the application API. Next.js does not become a second business-logic backend.
+- Keep routes, schemas, repositories, and services distinct.
+- Add folders when a phase needs them. Do not create empty architecture for future features.
+
+## Implementation rules
+
+- Strict TypeScript. No `any` unless a third-party type forces a narrow escape, and then isolate it.
+- Validate env vars at backend startup and document them in `.env.example`.
+- OpenAPI from FastAPI is the backend contract. Hand-write the frontend client unless codegen was approved. Keep client types aligned with `/openapi.json`.
+- Classify each clothing image once and store metadata.
+- Outfit generation returns only wardrobe items the user owns. Validate every model-proposed ID.
+- If the wardrobe cannot form a complete outfit, say so. Do not invent garments.
+- Provide a deterministic fallback when the model fails.
+- Distinguish mock or demonstration data from production data.
+- Never fabricate a working integration. If a service is not configured, fail clearly.
+- After each phase: run lint, typecheck, and tests that exist. Fix failures before stopping.
+
+## Compatibility
+
+Use stable, mutually compatible dependency versions. Verify compatibility before install. Avoid unused packages.

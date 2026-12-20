@@ -1,0 +1,41 @@
+---
+description: FitCheck visual design, layout, and UI quality bar
+alwaysApply: true
+---
+
+# FitCheck design
+
+FitCheck should feel like a premium fashion technology brand: editorial, calm, and specific. It should not look like a generic admin dashboard or a default AI wrapper.
+
+## Tokens
+
+- Background: `#F8F7F4`
+- Primary text: `#171717`
+- Secondary text: `#737373`
+- Accent: `#A3B18A`
+- Card background: `#FFFFFF`
+- Borders: `#E5E5E5`
+
+Use clean sans-serif type for UI and editorial type for marketing headlines. Put tokens in CSS variables and reuse them.
+
+## Layout and UI
+
+- Generous whitespace, large clothing imagery, strong hierarchy.
+- Responsive layouts for desktop, tablet, and mobile browsers. Do not stretch a mobile layout across desktop.
+- Authenticated nav: Home, Wardrobe, AI Stylist, Lookbook, Settings. Use a compact mobile pattern on small screens.
+- Accessible contrast, keyboard use, labels, and focus states.
+- Lucide icons. No emoji as interface icons.
+- Subtle motion. Prefer CSS unless Motion was approved.
+- Polished loading, empty, error, and success states.
+- shadcn/ui primitives must be restyled to these tokens.
+
+## Avoid
+
+- Generic dashboard chrome, dense data tables for wardrobe or lookbook
+- Excessive gradients, shadows, glassmorphism, or rounded-card clutter
+- Fictional clothing images in place of the user's uploads
+- Unlabeled demonstration data on the marketing site
+
+## Landing page
+
+Follow the brief: logo, Features, How it works, FAQ, Sign in, Get started. Hero headline `Your wardrobe. Reimagined.` Primary CTA `Get early access`. Secondary CTA `See how it works`. Include waitlist validation, consent, and honest FAQ/footer content.

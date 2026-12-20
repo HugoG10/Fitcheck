@@ -1,0 +1,46 @@
+---
+description: FitCheck product scope, MVP loop, and copy rules
+alwaysApply: true
+---
+
+# FitCheck product
+
+FitCheck helps people dress better with clothes they already own. Treat it as a consumer product, not a demo.
+
+## MVP loop
+
+A user can discover FitCheck, create an account, complete optional onboarding, upload and classify clothing, manage a wardrobe, generate outfits from owned items, save and rate those outfits, return later to saved data, and use the app on desktop and mobile browsers.
+
+## In scope until the MVP is validated
+
+- Marketing landing page and waitlist
+- Email/password auth, onboarding, profile, preferences
+- Digital wardrobe with editable AI classifications
+- Outfit generation from the user's real wardrobe
+- Lookbook save, favorite, rename, rate, delete, and manual outfits
+- Weather from a user-entered city
+- Settings, privacy, account deletion
+
+## Out of scope unless Hugo explicitly expands it
+
+Native apps, virtual try-on, social features, sharing, marketplace, shopping, affiliates, subscriptions, packing assistant, outfit calendar.
+
+Deferred unless Hugo restores them: background removal, lookbook collections, Stripe, Resend, TanStack Query, Motion, Google/Apple sign-in.
+
+## Phase constraints
+
+- Phase 2 waitlist registration requires a database at that time. Do not store waitlist emails in the frontend, memory, or a spreadsheet.
+- Production Auth email needs a configured SMTP provider before FitCheck sends verification or password-reset mail to external users.
+
+## Copy and claims
+
+- Do not fabricate testimonials, reviews, user counts, partnerships, or metrics.
+- Label demonstration wardrobe and outfit data as demonstration data.
+- Do not invent contact emails, social URLs, or legal entity details.
+- Empty, loading, error, and success states are part of the product.
+
+## Working agreement
+
+- Architecture is approved. Implement only the current roadmap phase.
+- Work one roadmap phase at a time and stop at the end of the phase.
+- Prefer the smallest change that completes the current phase.
