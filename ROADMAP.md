@@ -1,6 +1,6 @@
 # FitCheck roadmap
 
-Status: architecture approved. Phases 1 through 5 are complete. Phase 6 is in progress. Later phases have not started. Host configuration for Vercel and Railway is in the repository. The Open-Meteo free APIs cover a non-commercial beta with attribution. The hosted services, production SMTP, and beta recruiting still need Hugo's accounts and secrets.
+Status: architecture approved. Phases 1 through 5 are complete. Phase 6 is in progress. Later phases have not started. Host configuration for Vercel and Railway is in the repository. The Open-Meteo free APIs cover a non-commercial beta with attribution. A hosted Supabase project exists and has the repository migrations. Vercel, Railway, production SMTP, and beta recruiting still need Hugo's accounts and secrets.
 
 Work stops at the end of each phase for verification. Deferred MVP cuts stay deferred unless Hugo restores them: TanStack Query, Motion, background removal, Stripe, Resend, and lookbook collections.
 
@@ -97,7 +97,7 @@ Out of scope: lookbook collections, unless restored. Personalization that retrai
 
 ## Phase 6 — Testing and beta launch
 
-**Status: in progress.** Repository checks, export, tests, host configuration, and the Open-Meteo beta license check can land before hosted beta. Creating the Vercel, Railway, and Supabase projects, confirming SMTP, recruiting testers, and monitoring cost still need hosting and mail setup.
+**Status: in progress.** Repository checks, export, tests, host configuration, and the Open-Meteo beta license check can land before hosted beta. The hosted Supabase project can be created and migrated from this environment. Creating the Vercel and Railway projects, confirming SMTP, recruiting testers, and monitoring cost still need hosting and mail setup.
 
 - Tighten onboarding from beta observation.
 - Audit auth, RLS, storage, CORS, rate limits, and deletion.

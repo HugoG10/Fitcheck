@@ -1,6 +1,6 @@
 # FitCheck
 
-Phase 6 adds account export, tighter security checks, automated tests, and host configuration for Vercel and Railway. The hosted services themselves are not created by this repository.
+Phase 6 adds account export, tighter security checks, automated tests, and host configuration for Vercel and Railway. The hosted Supabase project is separate from this repository. Vercel and Railway are not created by these files.
 
 ## Requirements
 
