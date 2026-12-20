@@ -48,3 +48,24 @@ jobs:
       - run: ruff format --check .
       - run: mypy app tests
       - run: pytest
+
+  api-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build -t fitcheck-api backend
+      - run: |
+          docker run -d --name fitcheck-api -p 8000:8000 \
+            -e APP_ENV=production \
+            -e 'CORS_ORIGINS=["http://localhost:3000"]' \
+            fitcheck-api
+          for attempt in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8000/health; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs fitcheck-api
+          exit 1

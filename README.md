@@ -1,6 +1,6 @@
 # FitCheck
 
-Phase 6 adds account export, tighter security checks, and automated tests. Hosted beta deployment is not configured in this repository.
+Phase 6 adds account export, tighter security checks, automated tests, and host configuration for Vercel and Railway. The hosted services themselves are not created by this repository.
 
 ## Requirements
 
@@ -124,7 +124,9 @@ npm run typecheck
 npm run build
 ```
 
-GitHub Actions runs frontend lint, typecheck, and build, plus backend lint, typecheck, and Pytest, on pull requests. The live database test is skipped in CI unless `FITCHECK_TEST_DATABASE_URL` is set.
+GitHub Actions runs frontend lint, typecheck, and build, plus backend lint, typecheck, Pytest, and an API image build, on pull requests. The live database test is skipped in CI unless `FITCHECK_TEST_DATABASE_URL` is set.
+
+Hosted beta steps are in [DEPLOY.md](DEPLOY.md).
 
 ## Environment
 
@@ -139,3 +141,4 @@ Do not put secrets in git. Do not put `DATABASE_URL` or `SUPABASE_SERVICE_ROLE_K
 
 - [ARCHITECTURE.md](ARCHITECTURE.md)
 - [ROADMAP.md](ROADMAP.md)
+- [DEPLOY.md](DEPLOY.md)
