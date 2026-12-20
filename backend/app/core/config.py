@@ -11,6 +11,11 @@ class Settings(BaseSettings):
     cors_origins: list[str] = Field(min_length=1)
     database_url: str | None = None
     waitlist_rate_limit_per_ip_per_hour: int = Field(default=5, ge=1, le=100)
+    supabase_url: str | None = None
+    supabase_anon_key: str | None = None
+    supabase_service_role_key: str | None = None
+    supabase_jwt_secret: str | None = None
+    supabase_jwt_audience: str = "authenticated"
 
     @field_validator("cors_origins")
     @classmethod
@@ -39,3 +44,30 @@ class Settings(BaseSettings):
         if not value.startswith(("postgresql://", "postgres://")):
             raise ValueError("DATABASE_URL must be a Postgres connection string")
         return value
+
+    @field_validator(
+        "supabase_url",
+        "supabase_anon_key",
+        "supabase_service_role_key",
+        "supabase_jwt_secret",
+        mode="before",
+    )
+    @classmethod
+    def empty_optional_to_none(cls, value: object) -> object:
+        if isinstance(value, str) and value.strip() == "":
+            return None
+        return value
+
+    @field_validator("supabase_url")
+    @classmethod
+    def validate_supabase_url(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        url = AnyHttpUrl(value)
+        if (
+            url.path not in {"", "/"}
+            or url.query is not None
+            or url.fragment is not None
+        ):
+            raise ValueError("SUPABASE_URL must be an HTTP(S) origin without a path")
+        return str(url).removesuffix("/")

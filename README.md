@@ -1,12 +1,13 @@
 # FitCheck
 
-Phase 2 is the marketing site and waitlist. Accounts, wardrobe, AI, and weather are not implemented.
+Phase 3 adds email authentication, onboarding, and profile preferences. Wardrobe upload, AI, and weather are not implemented.
 
 ## Requirements
 
 - Node.js 22.13+ (or 24+) and npm
 - Python 3.12+
-- PostgreSQL 16+ for waitlist storage
+- PostgreSQL 16+ for waitlist-only local storage, or the Supabase CLI for Phase 3 Auth
+- Docker, when using the local Supabase stack
 - Linux, macOS, or WSL
 
 ## Local setup
@@ -18,7 +19,26 @@ cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env.local
 ```
 
-Create a local database, apply `supabase/migrations/20261220120000_waitlist.sql` as the backend database role, and set `DATABASE_URL` in `backend/.env`. A hosted Supabase project can use the same migration. Waitlist writes stay on FastAPI.
+### Local Supabase
+
+Phase 3 Auth, remaining tables, and the private `wardrobe` bucket need a Supabase project. Local development can use the CLI:
+
+```bash
+supabase start
+supabase status -o env
+```
+
+Put the local API URL, anon key, service role key, JWT secret, and database URL into the ignored env files. Never commit those values. Never put `SUPABASE_SERVICE_ROLE_KEY` in a frontend env file.
+
+`supabase start` applies `supabase/migrations/`. The Auth site URL is `http://localhost:3000`. Confirmation and password-reset mail is captured at `http://127.0.0.1:54324`.
+
+A hosted development project can use the same migrations. Enable email confirmations there as well.
+
+**Production Auth email needs a configured SMTP provider before FitCheck sends verification or password-reset mail to external users.** Built-in Supabase Auth mail is for local and team testing only.
+
+If Supabase values are empty, marketing pages and `GET /health` still work. Sign-in screens say Auth is not configured, and authenticated API routes return `503`.
+
+Waitlist-only setups can still use a local Postgres database and `supabase/migrations/20261220120000_waitlist.sql`. Profile routes need the Phase 3 migration on Supabase Postgres.
 
 If `DATABASE_URL` is empty, `GET /health` still works and `POST /api/v1/waitlist` returns `503`.
 
@@ -55,6 +75,8 @@ curl -sS -X POST http://localhost:8000/api/v1/waitlist \
   -d '{"email":"you@example.com","consent":true}'
 ```
 
+Authenticated profile routes expect `Authorization: Bearer <access_token>`. FastAPI verifies the Supabase JWT and loads the user id from the token.
+
 ### Frontend
 
 In a second terminal:
@@ -65,7 +87,7 @@ npm ci --strict-peer-deps --engine-strict
 npm run dev
 ```
 
-Open `http://localhost:3000`. Use **Get early access** to submit the waitlist. The browser request is allowed only for origins listed in `CORS_ORIGINS`.
+Open `http://localhost:3000`. Create an account at `/register`, confirm the email from the local inbox, then finish onboarding. `/onboarding` and `/app` redirect to `/login` when there is no server-side session.
 
 Leave `NEXT_PUBLIC_POSTHOG_KEY` blank to keep analytics off. When a key is set, the landing page sends `landing_visited` and `waitlist_registered` without emails, wardrobe data, or image URLs.
 
@@ -106,10 +128,10 @@ GitHub Actions runs frontend lint, typecheck, and build, plus backend lint, type
 
 | File | Variables |
 | --- | --- |
-| `backend/.env.example` | `APP_ENV`, `CORS_ORIGINS`, `DATABASE_URL`, `WAITLIST_RATE_LIMIT_PER_IP_PER_HOUR` |
-| `frontend/.env.example` | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST` |
+| `backend/.env.example` | `APP_ENV`, `CORS_ORIGINS`, `DATABASE_URL`, `WAITLIST_RATE_LIMIT_PER_IP_PER_HOUR`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET` |
+| `frontend/.env.example` | `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_POSTHOG_KEY`, `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` |
 
-Do not put secrets in git. Do not put `DATABASE_URL` in frontend env files.
+Do not put secrets in git. Do not put `DATABASE_URL` or `SUPABASE_SERVICE_ROLE_KEY` in frontend env files.
 
 ## Docs
 

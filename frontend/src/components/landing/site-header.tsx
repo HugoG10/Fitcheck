@@ -29,7 +29,7 @@ export function SiteHeader() {
             Sign in
           </Link>
           <Button asChild>
-            <Link href="/#waitlist">Get started</Link>
+            <Link href="/register">Get started</Link>
           </Button>
         </nav>
       </div>
