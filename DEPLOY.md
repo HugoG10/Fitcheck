@@ -92,7 +92,13 @@ After the first Vercel URL exists, update Railway `CORS_ORIGINS` and the Supabas
 5. Export account data from Settings.
 6. Delete the test account and confirm the wardrobe photo is gone.
 
-Free Open-Meteo access is for non-commercial use. A hosted beta still needs an explicit license decision before FitCheck operates as a commercial product.
+## Weather license
+
+Open-Meteo's free forecast and geocoding APIs are for non-commercial use. The free limits are 10,000 calls per day, 5,000 per hour, and 600 per minute. Open-Meteo allows free-API beta testing.
+
+A FitCheck beta with no subscriptions, ads, or paid features can use the free APIs. Keep the in-app credit next to the forecast: `Weather data by Open-Meteo.com`, a CC BY 4.0 link, GeoNames credit for city lookup, and a note that FitCheck shortens the forecast into a condition label.
+
+Switch to Open-Meteo's commercial customer API, or another provider, before FitCheck operates as a commercial product. The paid plan must cover both geocoding and forecast calls. Railway can hit the free IP limits sooner than a dedicated server. The API already caches a successful reading for 30 minutes.
 
 ## Still required from Hugo
 
