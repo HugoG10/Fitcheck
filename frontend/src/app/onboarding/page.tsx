@@ -22,7 +22,7 @@ export default async function OnboardingPage() {
       <h1 className="mt-3 font-serif text-4xl">What do you like to wear?</h1>
       <p className="mt-4 max-w-xl text-muted-foreground">
         A short preference check helps later outfit suggestions. Optional
-        questions can wait.
+        questions can wait. Add a city later in settings if you want weather.
       </p>
       {!user.email_confirmed_at && (
         <p className="mt-6 text-sm text-muted-foreground">

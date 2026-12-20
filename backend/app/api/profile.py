@@ -2,11 +2,13 @@ from fastapi import APIRouter, Header, Request
 from fastapi.responses import JSONResponse, Response
 
 from app.api.deps import error_response, require_user
+from app.repositories.export import ExportRepository, ExportUnavailableError
 from app.repositories.profiles import (
     ProfileRepository,
     ProfileUnavailableError,
     ProfileValidationError,
 )
+from app.schemas.export import AccountExport
 from app.schemas.profile import ProfileResponse, ProfileUpdate
 from app.schemas.waitlist import ErrorResponse
 from app.services.accounts import (
@@ -62,6 +64,26 @@ def patch_profile(
     except ProfileUnavailableError:
         return error_response(
             503, "profile_unavailable", "Profile storage is not available."
+        )
+
+
+@router.get(
+    "/api/v1/account/export",
+    response_model=AccountExport,
+    responses={401: {"model": ErrorResponse}, 503: {"model": ErrorResponse}},
+)
+def export_account(
+    request: Request, authorization: str | None = Header(default=None)
+) -> AccountExport | JSONResponse:
+    user = require_user(request, authorization)
+    if isinstance(user, JSONResponse):
+        return user
+    repository: ExportRepository = request.app.state.export_repository
+    try:
+        return repository.build(user)
+    except ExportUnavailableError:
+        return error_response(
+            503, "export_unavailable", "Account export is not available."
         )
 
 

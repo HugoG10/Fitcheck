@@ -21,6 +21,9 @@ export default function PrivacyPage() {
           Outfit suggestions use stored clothing details, not a second photo
           upload. A city you save is sent to Open-Meteo for weather. Browser
           location is used only if you choose that action, and it is not stored.
+          You can download an export of your profile, wardrobe details, outfits,
+          and usage records from settings. Deleting the account removes those
+          records and the stored photos.
         </p>
       </main>
       <SiteFooter />

@@ -88,6 +88,8 @@ export function ManualOutfitForm({
                       src={item.image_url}
                       alt=""
                       className="mb-2 aspect-[4/5] w-28 object-cover"
+                      loading="lazy"
+                      decoding="async"
                     />
                   ) : null}
                   {item.name ?? "Untitled item"}

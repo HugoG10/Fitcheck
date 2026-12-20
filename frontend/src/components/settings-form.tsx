@@ -9,6 +9,7 @@ import { aesthetics, fits, occasions } from "@/lib/preferences";
 import { createClient } from "@/lib/supabase/client";
 import {
   deleteAccount,
+  exportAccount,
   updateProfile,
   type ProfileResponse,
 } from "@/services/profile";
@@ -73,8 +74,36 @@ export function SettingsForm({
     router.refresh();
   }
 
+  async function downloadExport() {
+    setPending(true);
+    setMessage("");
+    try {
+      const payload = await exportAccount(apiOrigin, accessToken);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "fitcheck-export.json";
+      link.click();
+      URL.revokeObjectURL(url);
+      setMessage("Export downloaded.");
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : "Could not export your data.",
+      );
+    } finally {
+      setPending(false);
+    }
+  }
+
   async function removeAccount() {
-    if (!window.confirm("Delete this account and its saved profile data?")) {
+    if (
+      !window.confirm(
+        "Delete this account, wardrobe photos, outfits, and saved profile data?",
+      )
+    ) {
       return;
     }
     setPending(true);
@@ -199,6 +228,14 @@ export function SettingsForm({
         </Button>
       </form>
       <div className="flex flex-wrap gap-3">
+        <Button
+          type="button"
+          variant="ghost"
+          disabled={pending}
+          onClick={() => void downloadExport()}
+        >
+          Export data
+        </Button>
         <Button type="button" variant="ghost" onClick={() => void logout()}>
           Log out
         </Button>

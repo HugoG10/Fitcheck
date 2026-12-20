@@ -12,6 +12,7 @@ from app.api.weather import router as weather_router
 from app.core.auth import TokenVerifier
 from app.core.config import Settings
 from app.core.rate_limit import SlidingWindowRateLimiter
+from app.repositories.export import ExportRepository
 from app.repositories.outfits import OutfitRepository
 from app.repositories.profiles import ProfileRepository
 from app.repositories.waitlist import WaitlistRepository
@@ -33,6 +34,10 @@ def create_app() -> FastAPI:
     app.state.settings = settings
     app.state.waitlist_repository = WaitlistRepository(settings.database_url)
     app.state.profile_repository = ProfileRepository(settings.database_url)
+    app.state.export_repository = ExportRepository(
+        settings.database_url,
+        app.state.profile_repository,
+    )
     storage = WardrobeStorage(
         settings.supabase_url,
         settings.supabase_anon_key,

@@ -66,6 +66,8 @@ export default async function WardrobePage({
                     src={item.image_url}
                     alt={item.name ?? "Clothing item"}
                     className="aspect-[4/5] w-full object-cover"
+                    loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div className="flex aspect-[4/5] items-center justify-center border border-border bg-card text-sm text-muted-foreground">
