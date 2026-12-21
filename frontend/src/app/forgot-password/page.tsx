@@ -8,7 +8,10 @@ export const metadata: Metadata = { title: "Forgot password" };
 
 export default function ForgotPasswordPage() {
   return (
-    <AuthShell title="Reset your password">
+    <AuthShell
+      title="Reset your password"
+      description="Enter the email on the account and we will send a reset link if it exists."
+    >
       {isSupabaseConfigured() ? (
         <ForgotPasswordForm />
       ) : (

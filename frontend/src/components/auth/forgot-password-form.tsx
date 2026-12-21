@@ -45,15 +45,22 @@ export function ForgotPasswordForm() {
 
   if (done) {
     return (
-      <p className="mt-6 text-muted-foreground" role="status">
-        If that email has an account, a reset link is on its way.
-      </p>
+      <div role="status">
+        <h2 className="font-serif text-3xl">Check your email</h2>
+        <p className="mt-4 text-muted-foreground">
+          If that email has an account, a reset link is on its way.
+        </p>
+      </div>
     );
   }
 
   return (
-    <form className="mt-8" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <label className="block text-sm" htmlFor="reset-email">
+    <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
+      <h2 className="font-serif text-3xl">Forgot password</h2>
+      <p className="mt-3 text-sm text-muted-foreground">
+        We will email a link if the account exists.
+      </p>
+      <label className="mt-8 block text-sm" htmlFor="reset-email">
         Email
       </label>
       <Input

@@ -1,6 +1,6 @@
 "use client";
 
-import { BookOpen, Home, Settings, Shirt, Sparkles } from "lucide-react";
+import { BookOpen, Home, Shirt, Sparkles, UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -9,7 +9,7 @@ const links = [
   { href: "/app/wardrobe", label: "Wardrobe", icon: Shirt },
   { href: "/app/stylist", label: "AI Stylist", icon: Sparkles },
   { href: "/app/lookbook", label: "Lookbook", icon: BookOpen },
-  { href: "/app/settings", label: "Settings", icon: Settings },
+  { href: "/app/settings", label: "Account", icon: UserRound },
 ];
 
 export function AppNav() {
@@ -25,11 +25,11 @@ export function AppNav() {
           <Link
             key={link.href}
             href={link.href}
-            className={
+              className={`transition-colors ${
               isActive(pathname, link.href)
                 ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"
-            }
+            }`}
           >
             {link.label}
           </Link>

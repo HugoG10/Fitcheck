@@ -22,7 +22,10 @@ export default async function LoginPage({
       : "/onboarding";
 
   return (
-    <AuthShell title="Sign in">
+    <AuthShell
+      title="Sign in"
+      description="Use the email and password for your FitCheck account."
+    >
       {isSupabaseConfigured() ? <LoginForm nextPath={next} /> : <AuthUnavailable />}
     </AuthShell>
   );

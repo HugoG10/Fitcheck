@@ -13,7 +13,7 @@ export default function TermsPage() {
         <h1 className="font-serif text-4xl">Terms</h1>
         <p className="mt-6 text-muted-foreground">
           Final terms are not published yet. Joining the waitlist does not create
-          a paid subscription. An account can be deleted from Settings.
+          a paid subscription. An account can be deleted from Account.
         </p>
       </main>
       <SiteFooter />

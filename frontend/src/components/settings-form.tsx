@@ -123,14 +123,20 @@ export function SettingsForm({
   }
 
   return (
-    <div className="mt-10 grid gap-10">
+    <div className="grid gap-8">
       <form
-        className="grid gap-4"
+        className="grid gap-4 rounded-2xl border border-border bg-card p-6"
         onSubmit={(event) => {
           event.preventDefault();
           void save();
         }}
       >
+        <div>
+          <h2 className="font-serif text-3xl">Profile</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            These details help weather and later outfit suggestions.
+          </p>
+        </div>
         <label className="text-sm" htmlFor="display-name">
           Display name
         </label>
@@ -227,7 +233,7 @@ export function SettingsForm({
           {pending ? "Saving…" : "Save changes"}
         </Button>
       </form>
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-3 rounded-2xl border border-border bg-card p-6">
         <Button
           type="button"
           variant="ghost"
