@@ -25,6 +25,11 @@ export default async function AppHomePage() {
         Start with the clothes you already own. Recommendations use that
         wardrobe, plus weather when a city is saved.
       </p>
+      <p className="mt-3 text-sm">
+        <Link href="/app/settings" className="underline-offset-4 hover:underline">
+          View your account
+        </Link>
+      </p>
       {!profile.email_verified && (
         <p className="mt-6 text-sm text-muted-foreground">
           Verify your email before wardrobe tools can be used.

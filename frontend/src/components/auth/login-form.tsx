@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 
+import { PasswordField } from "@/components/auth/password-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { createClient } from "@/lib/supabase/client";
@@ -43,8 +44,12 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
   }
 
   return (
-    <form className="mt-8" onSubmit={form.handleSubmit(onSubmit)} noValidate>
-      <label className="block text-sm" htmlFor="login-email">
+    <form onSubmit={form.handleSubmit(onSubmit)} noValidate>
+      <h2 className="font-serif text-3xl">Welcome back</h2>
+      <p className="mt-3 text-sm text-muted-foreground">
+        Sign in to open your wardrobe and account.
+      </p>
+      <label className="mt-8 block text-sm" htmlFor="login-email">
         Email
       </label>
       <Input
@@ -52,6 +57,7 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
         className="mt-2"
         type="email"
         autoComplete="email"
+        aria-invalid={Boolean(form.formState.errors.email)}
         {...form.register("email")}
       />
       {form.formState.errors.email && (
@@ -59,22 +65,16 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
           {form.formState.errors.email.message}
         </p>
       )}
-      <label className="mt-4 block text-sm" htmlFor="login-password">
-        Password
-      </label>
-      <Input
-        id="login-password"
-        className="mt-2"
-        type="password"
-        autoComplete="current-password"
-        {...form.register("password")}
-      />
-      {form.formState.errors.password && (
-        <p className="mt-2 text-sm text-destructive">
-          {form.formState.errors.password.message}
-        </p>
-      )}
-      <Button className="mt-6" type="submit" disabled={form.formState.isSubmitting}>
+      <div className="mt-4">
+        <PasswordField
+          id="login-password"
+          label="Password"
+          autoComplete="current-password"
+          error={form.formState.errors.password?.message}
+          registration={form.register("password")}
+        />
+      </div>
+      <Button className="mt-6 w-full" type="submit" disabled={form.formState.isSubmitting}>
         {form.formState.isSubmitting ? "Signing in…" : "Sign in"}
       </Button>
       {message && (
@@ -83,9 +83,13 @@ export function LoginForm({ nextPath }: { nextPath: string }) {
         </p>
       )}
       <p className="mt-6 text-sm text-muted-foreground">
-        <Link href="/forgot-password">Forgot password</Link>
+        <Link href="/forgot-password" className="text-foreground underline-offset-4 hover:underline">
+          Forgot password
+        </Link>
         {" · "}
-        <Link href="/register">Create an account</Link>
+        <Link href="/register" className="text-foreground underline-offset-4 hover:underline">
+          Create an account
+        </Link>
       </p>
     </form>
   );

@@ -8,7 +8,10 @@ export const metadata: Metadata = { title: "Choose a new password" };
 
 export default function ResetPasswordPage() {
   return (
-    <AuthShell title="Choose a new password">
+    <AuthShell
+      title="Choose a new password"
+      description="Save a new password, then return to your account."
+    >
       {isSupabaseConfigured() ? <ResetPasswordForm /> : <AuthUnavailable />}
     </AuthShell>
   );
